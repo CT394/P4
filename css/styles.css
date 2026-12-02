@@ -1,0 +1,405 @@
+/* DEVELOPER: Cole Tellechea, IS117-003, Fall 2026 */
+@font-face {
+    font-family: "Mojangles";
+    src: url("../fonts/Mojangles.woff2") format("woff2");
+}
+
+:root {
+    --mauve: #bb97b3;
+    --plate: #b69ab1;
+    --gray: #a495a8;
+    --navy: #27247a;
+    --blue: #5fcde4;
+    --ltx: #d8b8dc;
+    --vio: #835aa8;
+    --lt: #cda7d1;
+    --dk: #835aa8;
+
+    --b: clamp(5px, .5vw, 9px);
+    --sb: clamp(3px, .38vw, 6px);
+    --ib: clamp(4px, .5vw, 8px);
+    --rr: clamp(14px, 1.8vw, 28px);
+    --bt: clamp(6px, .9vw, 14px);
+}
+
+/* Color sets shared by the nav bar, footer and banners */
+.pink {
+    --bg: #ae2a76;
+    --lt: #e0207c;
+    --dk: #962a78;
+}
+.plum {
+    --bg: #4b3273;
+    --lt: #7a3fa5;
+    --dk: #31205a;
+}
+.rose {
+    --bg: #a02f6f;
+    --lt: #d03070;
+    --dk: #6b2d72;
+}
+.blue {
+    --bg: #3a789f;
+    --lt: #4f86a6;
+    --dk: #2c4688;
+}
+
+/* Onset Buttons */
+.nav-link,
+#btns,
+#info,
+.frame,
+.frame a,
+.frame .card,
+form .card,
+form button,
+#btns button:not(:disabled, :active) {
+    border-style: solid;
+    border-color: var(--lt) var(--dk) var(--dk) var(--lt);
+}
+
+/* Same frame thickness as the home button panel */
+#btns,
+.frame,
+form .card {
+    border-width: clamp(14px, 1.45vw, 28px);
+}
+
+/* Inset Buttons */
+#btns :disabled,
+#btns :active,
+.frame a:active,
+form button:active,
+.form-control,
+.form-control:focus {
+    border-style: solid;
+    border-color: var(--dk) var(--lt) var(--lt) var(--dk);
+}
+
+
+
+/* All pages */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font: clamp(.95rem, 1.35vw, 1.35rem)/1.5 "Mojangles", monospace;
+    color: var(--navy);
+    background: #000000;
+}
+main,
+form {
+    flex: 1;
+}
+a {
+    text-decoration: none;
+}
+img {
+    image-rendering: pixelated;
+}
+h2 {
+    margin: 0 0 .6rem;
+    padding-bottom: .1rem;
+    font-size: 1.5em;
+    font-weight: 400;
+    color: var(--navy);
+    border-bottom: clamp(3px, .35vw, 6px) solid var(--navy);
+}
+
+:is(
+    .nav-link,
+    .navbar-brand,
+    #btns button:not(:disabled),
+    .frame a,
+    form button
+):is(:hover, :focus-visible) {
+    filter: brightness(.85);
+}
+
+
+
+/* Navigation Bar */
+.navbar {
+    --fs: clamp(1.4em, 2.5vw, 3rem);
+    --first: 1.3;
+    padding: 0;
+    align-items: stretch;
+    background: var(--bg);
+
+    & li {
+        flex: 1 1 0;
+        display: flex;
+        min-width: 0;
+
+        &:first-child {
+            flex-grow: var(--first);
+        }
+    }
+    & .nav-link {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        line-height: 1.1;
+        padding: 1rem .4rem;
+        font-size: var(--fs);
+        text-align: center;
+        white-space: nowrap;
+        color: var(--ltx);
+        border-width: var(--b);
+    }
+    & .navbar-brand {
+        margin-left: .75rem;
+        color: #f4d21e;
+    }
+    & span {
+        display: block;
+    }
+}
+
+.home li:first-child .nav-link {
+    font-size: calc(var(--fs) * 1.75);
+    color: #231a6e;
+}
+
+.nav-link img {
+    height: 1.2em;
+}
+
+.voltage {
+    color: var(--blue);
+
+    & img {
+        height: 1em;
+        width: 1em;
+        margin: 0 -.2em;
+        vertical-align: -.12em;
+    }
+}
+
+
+
+/* Title Tab and Banners */
+header {
+    display: flex;
+    min-height: clamp(64px, 7.5vw, 80px);
+    border-radius: var(--rr) var(--rr) 0 0;
+}
+
+h1 {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: .3rem 1.2rem;
+    font-size: clamp(1rem, 3vw, 3rem);
+    font-weight: 550;
+    line-height: 1;
+}
+
+.home header {
+    background: #4c2d7a;
+    border: solid;
+    border-color: #7b3b9f #3a2062 #4c2d7a #7b3b9f;
+    border-width: var(--b) var(--sb) 0 var(--b);
+}
+
+.home h1 {
+    color: #c9b0ff;
+}
+
+header.rose,
+header.blue {
+    padding: var(--bt) 0 0 var(--bt);
+    background: var(--lt);
+
+    & h1 {
+        background: var(--bg);
+        border-right: var(--bt) solid var(--dk);
+    }
+}
+
+.rose h1 {
+    color: #5e2a85;
+}
+
+.blue h1 {
+    color: #34478f;
+}
+
+
+
+/* Button Panel + Info Screen */
+.home main {
+    display: grid;
+    background: var(--vio);
+
+    @media (min-width: 768px) {
+        grid-template-columns: 5fr 7fr;
+    }
+}
+
+#btns {
+    display: grid;
+    grid-template: repeat(8, 1fr) / 1fr 1fr;
+    grid-auto-flow: column;
+    min-height: 420px;
+    padding: clamp(14px, 2.4vw, 25px);
+    background: var(--mauve);
+
+    & button {
+        &.tall {
+            grid-row: span 2;
+            font-size: clamp(1.1rem, 2vw, 2rem);
+        }
+        &:not(:disabled) {
+            cursor: pointer;
+        }
+    }
+}
+
+#info {
+    position: relative;
+    min-height: 430px;
+    padding: 1rem 1.3rem 5rem;
+    line-height: 1.45;
+    color: #d4b4c8;
+    background: #000;
+    border-width: clamp(6px, .55vw, 11px);
+
+    & p {
+        margin: 0 0 1rem;
+    }
+    & h2 {
+        font-size: 1.8em;
+        color: #e6c7dd;
+    }
+    & img {
+        position: absolute;
+        right: 1.2rem;
+        bottom: 1rem;
+        width: clamp(40px, 5vw, 72px);
+    }
+}
+
+
+
+/* Contact Page */
+.frame {
+    display: grid;
+    gap: 3rem;
+    padding: 0.5rem 1rem 0.5rem 2.5rem;
+    background: var(--plate);
+
+    @media (min-width: 768px) {
+        grid-template-columns: 1fr 1fr;
+        padding-inline: 3rem;
+
+        & section:last-child {
+            grid-column: 2;
+            grid-row: 1 / 3;
+        }
+    }
+
+    & section {
+        width: min(100%, 320px);
+    }
+    & a {
+        margin-bottom: .7rem;
+        font-size: var(--fs);
+    }
+    & .card {
+        height: clamp(220px, 25vw, 420px);
+        width: clamp(220px, 25vw, 420px);
+    }
+}
+
+/* Raised buttons: Email, YouTube, Submit */
+.frame a,
+form button,
+#btns button {
+    display: block;
+    width: 100%;
+    padding: .25rem;
+    font: inherit;
+    font-size: clamp(1rem, 1.4vw, 1.4rem);
+    text-align: center;
+    color: var(--navy);
+
+    &:hover, &:focus {
+        color: var(--navy);
+    }
+}
+
+/* Gray boxes: buttons, contributors box, text fields */
+.frame a,
+.frame .card,
+form button,
+#btns button,
+.form-control {
+    background: var(--gray);
+    border-width: var(--ib);
+    border-radius: 0;
+}
+
+
+
+/* Question Page */
+form {
+    display: grid;
+
+    @media (min-width: 768px) {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    & .card {
+        background: var(--plate);
+        border-radius: 0;
+    }
+    & .card-body {
+        padding: .4rem .6rem 1rem;
+    }
+    & label {
+        display: block;
+        margin: .8rem 0 .3rem;
+        line-height: 1.2;
+    }
+    & button {
+        margin-top: 1rem;
+    }
+}
+
+.form-control {
+    margin-bottom: .3rem;
+    font: inherit;
+    color: var(--navy);
+
+    &:focus {
+        background: #b2a6b6;
+        color: var(--navy);
+        box-shadow: none;
+    }
+}
+
+.was-validated .form-control:invalid {
+    border-color: #9b1c1c #c9a9cd #c9a9cd #9b1c1c;
+}
+
+#ok {
+    margin: 0;
+    padding: .6rem 1rem;
+    background: var(--plate);
+}
+
+
+
+/* Footer */
+footer {
+    padding: .4rem 1rem;
+    font-size: clamp(.95rem, 1.5vw, 1.5rem);
+    color: var(--ltx);
+    background: var(--bg);
+    border-top: var(--b) solid var(--lt);
+}
